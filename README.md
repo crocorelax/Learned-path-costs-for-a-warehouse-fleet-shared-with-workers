@@ -9,3 +9,11 @@ Research recap and project plan: [docs/research_and_plan.md](docs/research_and_p
 - `docs/`: the plan, design notes and images
 - `sim/`: the C++ simulator, one folder per brick
 - `experiments/`: learned models, and configs, raw results and analysis for each sub-question
+
+## Working conventions
+
+- **Branches:** one branch per work package (`wp1-setup`, `wp2-simulator`, ...), merged into `main` through a pull request after review.
+- **Commits:** short messages in English that say what changes, for example `Add PIBT with move costs`.
+- **Issues:** every task is an issue in its work package milestone. A pull request closes its issues with `Closes #n`.
+- **Simulator bricks:** each brick comes with a design note in `docs/design/` and its checks in `sim/tests/`. Its issue is closed only when code, note and checks are merged.
+- **Build:** see [sim/README.md](sim/README.md).

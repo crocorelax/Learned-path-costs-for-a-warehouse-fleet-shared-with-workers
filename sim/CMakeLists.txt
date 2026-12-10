@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.20)
+project(warehouse_sim LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
+  # Planning times are measured: build optimised unless asked otherwise
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
+# Static runtime, so the executables run on a PC without extra DLLs
+if(MSVC)
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+  add_compile_options(/utf-8 /W4 /permissive-)
+  add_compile_definitions(NOMINMAX)
+else()
+  add_compile_options(-Wall -Wextra -Wpedantic)
+  if(MINGW)
+    add_link_options(-static)
+  endif()
+endif()
+
+# Simulator core. Header-only for now; it becomes a static library
+# when the first brick with source files (world) arrives.
+add_library(simcore INTERFACE)
+target_include_directories(simcore INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+
+# Runner without a window: config in, CSV out
+add_executable(bench bench/main.cpp)
+target_link_libraries(bench PRIVATE simcore)
+
+# Automated checks, run with ctest
+enable_testing()
+add_executable(sim_tests tests/main.cpp)
+target_link_libraries(sim_tests PRIVATE simcore)
+add_test(NAME sim_tests COMMAND sim_tests)
