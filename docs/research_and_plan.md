@@ -42,7 +42,7 @@ How the direction narrowed:
 
 ### FA-MAPF, Heuer et al., ICRA 2026
 
-[Conflict Mitigation in Shared Environments using Flow-Aware MAPF](https://arxiv.org/abs/2603.12736)
+[Conflict Mitigation in Shared Environments using Flow-Aware Multi-Agent Path Finding](https://arxiv.org/abs/2603.12736)
 
 - **What it does:** learns from past trajectories where people usually walk and in which direction (a map of dynamics). It then adds a cost to robot moves that go against these flows.
 - **Key result:** up to −55 % conflicts with people when they follow directed flows, but only −23 % when they walk randomly.
@@ -180,10 +180,12 @@ Densities are shares of the free floor cells.
 
 ## 8. References
 
-- Zang, Zhang, Jiang, Chen, Harabor, Stuckey, Li. *Online Guidance Graph Optimization for Lifelong Multi-Agent Path Finding.* AAAI 2025. [arXiv:2411.16506](https://arxiv.org/abs/2411.16506)
-- Heuer, Zhu, Palmieri, Rudenko, Mannucci, Koenig, Magnusson. *Conflict Mitigation in Shared Environments using Flow-Aware MAPF.* ICRA 2026. [arXiv:2603.12736](https://arxiv.org/abs/2603.12736)
-- Petković, Hvězda, Rybecký, Marković, Kulich, Přeučil, Petrović. *Human Intention Recognition for Human Aware Planning in Integrated Warehouse Systems.* MED 2020. [arXiv:2005.11202](https://arxiv.org/abs/2005.11202)
-- Okumura, Machida, Défago, Tamura. *Priority Inheritance with Backtracking for Iterative Multi-agent Path Finding.* Artificial Intelligence, 2022. [arXiv:1901.11282](https://arxiv.org/abs/1901.11282)
-- Mason, Hauert. *Evolving Multi-Objective Neural Network Controllers for Robot Swarms.* 2023. [arXiv:2307.14237](https://arxiv.org/abs/2307.14237)
-- Hasselmann, Ligot, Ruddick, Birattari. *Empirical assessment and comparison of neuro-evolutionary methods for the automatic off-line design of robot swarms.* Nature Communications 12, 2021. [doi:10.1038/s41467-021-24642-3](https://doi.org/10.1038/s41467-021-24642-3)
-- Heuer, Palmieri, Mannucci, Koenig, Magnusson. *Benchmarking Multi-Robot Coordination in Realistic, Unstructured Human-Shared Environments* (REMROC). ICRA 2024.
+- Zang, Zhang, Jiang, Chen, Harabor, Stuckey, Li. *Online Guidance Graph Optimization for Lifelong Multi-Agent Path Finding.* Proceedings of the AAAI Conference on Artificial Intelligence 39(14), 14726–14735, 2025. [doi:10.1609/aaai.v39i14.33614](https://doi.org/10.1609/aaai.v39i14.33614), [arXiv:2411.16506](https://arxiv.org/abs/2411.16506)
+- Heuer, Zhu, Palmieri, Rudenko, Mannucci, Koenig, Magnusson. *Conflict Mitigation in Shared Environments using Flow-Aware Multi-Agent Path Finding.* IEEE International Conference on Robotics and Automation (ICRA), 14281–14288, 2026. [doi:10.1109/icra57385.2026.11697533](https://doi.org/10.1109/icra57385.2026.11697533), [arXiv:2603.12736](https://arxiv.org/abs/2603.12736)
+- Petković, Hvězda, Rybecký, Marković, Kulich, Přeučil, Petrović. *Human Intention Recognition for Human Aware Planning in Integrated Warehouse Systems.* 28th Mediterranean Conference on Control and Automation (MED), 586–591, 2020. [doi:10.1109/med48518.2020.9183266](https://doi.org/10.1109/med48518.2020.9183266), [arXiv:2005.11202](https://arxiv.org/abs/2005.11202)
+- Okumura, Machida, Défago, Tamura. *Priority Inheritance with Backtracking for Iterative Multi-agent Path Finding.* Artificial Intelligence 310, 103752, 2022. [doi:10.1016/j.artint.2022.103752](https://doi.org/10.1016/j.artint.2022.103752), [arXiv:1901.11282](https://arxiv.org/abs/1901.11282)
+- Mason, Hauert. *Evolving Multi-Objective Neural Network Controllers for Robot Swarms.* Autonomous Robots and Multirobot Systems Workshop (ARMS) at AAMAS 2023. [arXiv:2307.14237](https://arxiv.org/abs/2307.14237)
+- Hasselmann, Ligot, Ruddick, Birattari. *Empirical assessment and comparison of neuro-evolutionary methods for the automatic off-line design of robot swarms.* Nature Communications 12, 4345, 2021. [doi:10.1038/s41467-021-24642-3](https://doi.org/10.1038/s41467-021-24642-3)
+- Heuer, Palmieri, Mannucci, Koenig, Magnusson. *Benchmarking Multi-Robot Coordination in Realistic, Unstructured Human-Shared Environments* (REMROC). IEEE International Conference on Robotics and Automation (ICRA), 14541–14547, 2024. [doi:10.1109/icra57147.2024.10611005](https://doi.org/10.1109/icra57147.2024.10611005)
+
+References checked on 2026-12-10 against Crossref and arXiv: each resolves to the paper named, and none carries a retraction, correction or expression of concern notice. The Mason and Hauert paper exists on arXiv only, so its correction status was checked there alone.
