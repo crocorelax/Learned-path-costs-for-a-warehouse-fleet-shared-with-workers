@@ -21,10 +21,11 @@ else()
   endif()
 endif()
 
-# Simulator core. Header-only for now; it becomes a static library
-# when the first brick with source files (world) arrives.
-add_library(simcore INTERFACE)
-target_include_directories(simcore INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+# Simulator core: one source list per brick, added as bricks arrive
+add_library(simcore STATIC
+  world/map.cpp
+  world/world.cpp)
+target_include_directories(simcore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Runner without a window: config in, CSV out
 add_executable(bench bench/main.cpp)
@@ -32,6 +33,9 @@ target_link_libraries(bench PRIVATE simcore)
 
 # Automated checks, run with ctest
 enable_testing()
-add_executable(sim_tests tests/main.cpp)
+add_executable(sim_tests
+  tests/main.cpp
+  tests/test_world.cpp)
 target_link_libraries(sim_tests PRIVATE simcore)
+target_compile_definitions(sim_tests PRIVATE SIM_MAPS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/maps")
 add_test(NAME sim_tests COMMAND sim_tests)

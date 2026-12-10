@@ -2,6 +2,7 @@
 
 All C++ code of the warehouse simulator, built with CMake (`CMakeLists.txt` and `CMakePresets.json` are in this folder). Each folder is one brick, added and reviewed one at a time.
 
+- `maps/`: warehouse map files
 - `world/`: grid, warehouse, robots, tasks
 - `workers/`: worker movement and position prediction
 - `algorithms/`: PIBT, space-time A*, cost network, CMA-ES, intention filter
