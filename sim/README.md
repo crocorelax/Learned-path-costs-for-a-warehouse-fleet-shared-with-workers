@@ -1,6 +1,6 @@
 # Simulator
 
-All C++ code of the warehouse simulator, built with CMake (`CMakeLists.txt` will live in this folder). Each folder is one brick, added and reviewed one at a time.
+All C++ code of the warehouse simulator, built with CMake (`CMakeLists.txt` and `CMakePresets.json` are in this folder). Each folder is one brick, added and reviewed one at a time.
 
 - `world/`: grid, warehouse, robots, tasks
 - `workers/`: worker movement and position prediction
@@ -10,3 +10,13 @@ All C++ code of the warehouse simulator, built with CMake (`CMakeLists.txt` will
 - `bench/`: runner without a window, config in, CSV out
 - `app/`: visual application
 - `tests/`: automated checks
+
+## Build
+
+Run from this folder. Pick the preset for your compiler: `windows-msvc` (Visual Studio), `windows-mingw` (MinGW-w64 GCC) or `unix-release`.
+
+    cmake --preset windows-msvc
+    cmake --build --preset windows-msvc
+    ctest --preset windows-msvc
+
+Build output goes to `build/<compiler>/`, which git ignores.
