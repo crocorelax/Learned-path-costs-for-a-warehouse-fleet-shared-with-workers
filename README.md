@@ -12,8 +12,8 @@ Research recap and project plan: [docs/research_and_plan.md](docs/research_and_p
 
 ## Working conventions
 
-- **Branches:** one branch per work package (`wp1-setup`, `wp2-simulator`, ...), merged into `main` through a pull request after review.
+- **Branches:** one branch per issue, named after it (for example `6-random-streams`), merged into `main` through a pull request after review.
 - **Commits:** short messages in English that say what changes, for example `Add PIBT with move costs`.
-- **Issues:** every task is an issue in its work package milestone. A pull request closes its issues with `Closes #n`.
+- **Issues:** every task is an issue in its work package milestone. Its pull request closes it with `Closes #n`, so an issue is closed through a reviewed pull request.
 - **Simulator bricks:** each brick comes with a design note in `docs/design/` and its checks in `sim/tests/`. Its issue is closed only when code, note and checks are merged.
 - **Build:** see [sim/README.md](sim/README.md).
