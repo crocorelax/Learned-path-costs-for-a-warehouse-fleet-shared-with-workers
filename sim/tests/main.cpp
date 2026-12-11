@@ -6,9 +6,11 @@
 #include "tests/check.hpp"
 
 void test_world();
+void test_seeds();
 
 int main() {
     test_world();
+    test_seeds();
 
     if (simtest::failures == 0) {
         std::cout << "all checks passed\n";

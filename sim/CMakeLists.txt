@@ -35,7 +35,8 @@ target_link_libraries(bench PRIVATE simcore)
 enable_testing()
 add_executable(sim_tests
   tests/main.cpp
-  tests/test_world.cpp)
+  tests/test_world.cpp
+  tests/test_seeds.cpp)
 target_link_libraries(sim_tests PRIVATE simcore)
 target_compile_definitions(sim_tests PRIVATE SIM_MAPS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/maps")
 add_test(NAME sim_tests COMMAND sim_tests)

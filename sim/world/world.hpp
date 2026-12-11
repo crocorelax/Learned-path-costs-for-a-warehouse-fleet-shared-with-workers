@@ -5,6 +5,7 @@
 
 #include "world/map.hpp"
 #include "world/rng.hpp"
+#include "world/seeds.hpp"
 
 namespace sim {
 
@@ -40,6 +41,10 @@ public:
     // Robots start on distinct passable cells drawn with `start_seed`.
     // Goals are drawn with `task_seed`, so the two can be varied separately.
     World(const Map& map, int num_robots, std::uint64_t start_seed, std::uint64_t task_seed);
+
+    // Same, with the start and task seeds of one run (see seeds.hpp).
+    World(const Map& map, int num_robots, const Seeds& seeds)
+        : World(map, num_robots, seeds.starts, seeds.tasks) {}
 
     // Robots start on the given cells (for tests and replays). The cells
     // must be passable and distinct.
