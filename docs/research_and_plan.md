@@ -74,7 +74,7 @@ I used Claude, Anthropic's AI assistant, throughout the research. I am trying to
 
 **Main question:** Can a small neural network evolved to set path costs online from robot traffic and predicted worker positions give a warehouse fleet shared with people a better tradeoff between throughput and close passes than path costs set by hand or learned without workers?
 
-**In plain words:** does our network help robots deliver as much or more while passing close to people less often, better than the settings that already exist?
+**In plain words:** for the same number of deliveries, does our network make robots pass close to people less often than the settings that already exist?
 
 Two terms come back everywhere:
 
@@ -83,9 +83,9 @@ Two terms come back everywhere:
 
 ### SQ1, the gain
 
-- **Question:** Does our network make robots pass close to workers less often than the three other ways of setting costs, without delivering less?
+- **Question:** At equal throughput, does our network make robots pass close to workers less often than the three other ways of setting costs?
 - **We compare:** a fixed penalty near workers, static flow costs as in FA-MAPF, and guidance learned without workers as in Online GGO.
-- **Hypothesis H1:** yes, against all three. The gap over static flow costs grows when workers leave their habits, because static costs only know the habits.
+- **Hypothesis H1:** yes, against all three, and it also scores higher at w = 0.5. Any change in throughput is reported as the price of that safety. The gap over static flow costs grows when workers leave their habits, because static costs only know the habits.
 - **Basis:** FA-MAPF Table I: −55 % conflicts with directed walkers, only −23 % with random walkers.
 
 ### SQ2, the slider w
@@ -144,7 +144,7 @@ Densities are shares of the free floor cells.
 
 | Sub-question | Experiment | What varies |
 |---|---|---|
-| SQ1 | Main comparison | The six methods, in the training conditions |
+| SQ1 | Main comparison | The six methods, in the training conditions; M1 over a grid of penalties and M2 over a grid of flow-cost weights, to draw their tradeoff curves |
 | SQ2 | Slider front | w from 0.1 to 2; the all-in-one network against the specialists |
 | SQ3 | Transfer | Robot density from 2 to 12 %, worker density from 0.25 to 1 %, unseen maps, unseen walking modes |
 | SQ4 | Computing cost | Recomputing every 2.5, 5 or 10 s; planning time of M4 and M5 as robot density grows |
@@ -154,7 +154,7 @@ Densities are shares of the free floor cells.
 | KPI | Unit | Answers |
 |---|---|---|
 | Throughput | tasks/min | SQ1 to SQ3 |
-| Close-pass time | s/min | SQ1 to SQ3 |
+| Close-pass time: robot and worker within 1 cell in any of the 8 directions, counted per robot–worker pair | s/min | SQ1 to SQ3 |
 | Score at w | throughput − w × close-pass time | SQ1 to SQ3 |
 | Front gap | % | SQ2 |
 | Safety stops per task, robot–worker conflicts | stops/task, conflicts/step | Comparison with Petković et al. and FA-MAPF |
@@ -165,17 +165,25 @@ Densities are shares of the free floor cells.
 
 | Hypothesis | Supported if |
 |---|---|
-| H1 | M4 beats M1, M2 and M3 on the score at w = 0.5 (p_Holm < 0.05), with less close-pass time and no lower throughput. Its margin over M2 is larger with free walkers than with habit walkers |
-| H2 | At every w, the all-in-one network is within 5 % of the specialist for that w |
-| H3 | M4 keeps a significant margin over M1 and M2 at every density and walking mode, and is at least level with M1 on unseen maps |
-| H4 | Recomputing every 5 s is within 5 % of every 2.5 s, and M4's 95th percentile planning time is below M5's from 4 % robot density |
+| H1 | M4 beats M1, M2 and M3 on the score at w = 0.5 (p_Holm < 0.05). At equal throughput, M4 has less close-pass time than each of them: M1 and M2 are curves obtained by varying the penalty and the flow-cost weight, M3 is a single point. Its margin over M2 is larger with free walkers than with habit walkers. The throughput difference is reported with its interval as the price of safety, not as a condition |
+| H2 | At every w with a specialist, the all-in-one network is non-inferior to that specialist with a 5 % margin on the score |
+| H3 | M4 keeps a significant margin over M1 and M2 at every density and walking mode, and is non-inferior to M1 on unseen maps with a 5 % margin on the score |
+| H4 | Recomputing every 5 s is non-inferior to every 2.5 s with a 5 % margin on the score, and M4's 95th percentile planning time is below M5's from 4 % robot density |
+
+M5 and M6 are references: they are shown with intervals but are not part of the H1 tests. M5 is the comparison for planning time in H4.
 
 ### How we verify
 
-- Every method plays the same seeds: 30 seeds per condition, never used in training.
-- Paired Wilcoxon signed-rank tests between M4 and each other method, with Holm correction within each family of tests. Each comparison reports the median difference, its bootstrap 95 % interval and the number of seeds won.
-- Calibration first: each replica of a published setup must reproduce its paper's baseline before any comparison. For example, the Online GGO warehouse without guidance should give 3.18 tasks per step.
-- The unseen test conditions are fixed before training starts.
+The full procedure is in [analysis_plan.md](analysis_plan.md), fixed before any result.
+
+- **Same seeds:** every method plays the same evaluation seeds, never used in training or validation.
+- **Episodes:** 5,000 steps, the first 500 not counted.
+- **Trial, then final:**
+  - Trial: 3 training runs of each learned network and 10 seeds.
+  - Final: 10 training runs and at least 30 seeds. The final number of seeds is set by the dispersion measured in the trial, never by which method won it.
+- **Tests:** paired Wilcoxon signed-rank tests between M4 and each other method, with Holm correction within each family of tests. "Within 5 %" and "at least level" are non-inferiority tests with a 5 % margin on the score. Each comparison reports the paired difference, its bootstrap 95 % interval and the number of seeds won.
+- **Calibration first:** our simulator must reproduce Online GGO, Fig. 1 in its exact setting (map `sim/maps/warehouse-33-57.map`, 600 robots, 5,000 steps, PIBT without guidance): 3.18 tasks per step, within 5 %.
+- **Unseen conditions:** the unseen test conditions of SQ3 are fixed at the start of WP3, before any training.
 
 
 ## 8. References
